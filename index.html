@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wikipediaリンクレース</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Wikipedia リンクレース</h1>
+  <p class="subtitle">ランダムなページから出発し、リンクだけを辿って目標のページに辿り着こう</p>
+</header>
+
+<main>
+  <section id="setup-screen">
+    <div class="setup-card">
+      <label for="target-input">目標のページ名</label>
+      <input id="target-input" type="text" placeholder="空欄ならランダムに決めます" autocomplete="off">
+      <button id="start-btn">スタート</button>
+      <p class="hint">スタートのページは毎回ランダムに選ばれます。記事中のリンク（青字）をクリックして進み、目標のページに着いたらゴールです。</p>
+    </div>
+  </section>
+
+  <section id="game-screen" class="hidden">
+    <div class="game-bar">
+      <div class="game-bar-item">目標: <strong id="target-display">-</strong></div>
+      <div class="game-bar-item">クリック数: <strong id="click-count">0</strong></div>
+      <div class="game-bar-item">時間: <strong id="timer">00:00</strong></div>
+      <button id="giveup-btn">あきらめる</button>
+    </div>
+    <div id="path-trail"></div>
+    <div id="article-wrap">
+      <div id="loading" class="hidden">読み込み中...</div>
+      <div id="error-box" class="hidden"></div>
+      <div id="article"></div>
+    </div>
+  </section>
+</main>
+
+<div id="win-modal" class="hidden">
+  <div class="modal-card">
+    <h2>ゴール！</h2>
+    <p id="win-summary"></p>
+    <div id="win-path"></div>
+    <button id="restart-btn">もう一度</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
